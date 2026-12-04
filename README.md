@@ -56,11 +56,17 @@ Configuration steps and the seven-bit I2C / SVA conversion are in the
 
 ## Build and files
 
+Open this project's `.mtpj` in CS+ with CC-RL and select **Build / Rebuild**. Existing project build hooks run automatically.
+
+<details><summary>Optional command-line build</summary>
+
 Run in this project root using installed CS+/CC-RL and Windows PowerShell:
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File .\build.ps1
 ```
+
+</details>
 
 Use `-Compiler <CubeSuite+.exe>` for a different installed CS+ path. Firmware authoring/build requires no Python or JSON editor. Generated INC/identity files are outputs, not inputs. App/Transfer wrappers build only themselves.
 
@@ -144,3 +150,10 @@ Retain the `custom_func.c` callbacks and the selected startup adapter after code
 - `z` or `Z` requests a normal MCU reset after the current reply completes; I2C includes final NACK/STOP.
 - Foreground RX/TX traces show16-bit sequence, command, length and complete validated payload. `LOG_DROP` counts discarded text records.
 - G16 services text from existing packet buffers for at most200ms before accepting another framed request; other MCUs use bounded snapshot queues.
+
+## Role and startup flow
+
+- Role: App.
+- [G22 / I2C Boot/App flow and platform differences](https://released.github.io/slide_boot_loader_for_RL78/architecture.html#boot-flow-g22-i2c).
+- Transfer uses its own programmer HEX and has no Flash-update path.
+- Boot and App must retain matching image and IRQ contracts.
